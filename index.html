@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Local AI Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="app-title">Assistant</div>
+      <div class="app-header-right">
+        <button id="theme-toggle" class="theme-toggle">☾</button>
+        <div class="app-status">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">Checking model...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tools bar -->
+    <div class="tools-bar">
+      <label class="memory-toggle">
+        <input type="checkbox" id="memory-toggle" />
+        <span>Memory</span>
+      </label>
+      <div class="tools-buttons">
+        <button class="tool-btn" data-mode="summarize">Summarize</button>
+        <button class="tool-btn" data-mode="explain">Explain</button>
+        <button class="tool-btn" data-mode="improve">Improve</button>
+      </div>
+      <div class="tools-commands">
+        <button class="tool-btn cmd" data-cmd="open_notepad">Notepad</button>
+        <button class="tool-btn cmd" data-cmd="open_explorer">Explorer</button>
+        <button class="tool-btn cmd" data-cmd="open_chrome">Chrome</button>
+      </div>
+    </div>
+
+    <!-- Chat -->
+    <main class="chat-panel">
+      <div id="messages" class="messages"></div>
+    </main>
+
+    <!-- Input -->
+    <footer class="input-bar">
+      <button id="clipboard-btn" class="circle-btn" title="Use clipboard">📋</button>
+      <button id="voice-btn" class="circle-btn" title="Voice (stub)">🎙</button>
+      <textarea
+        id="input"
+        class="input-field"
+        placeholder="Ask anything... (Enter to send, Shift+Enter for new line)"
+      ></textarea>
+      <button id="send-btn" class="send-btn">Send</button>
+    </footer>
+  </div>
+
+  <!-- Floating bubble -->
+  <div class="floating-bubble" id="floating-bubble">
+    <div class="bubble-icon">🤖</div>
+    <div class="bubble-typing"><span></span><span></span><span></span></div>
+    <div class="bubble-voice-dot"></div>
+</div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
